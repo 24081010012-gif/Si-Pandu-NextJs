@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  nama      String   @default("Admin PKK")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Nasabah {
+  id          Int               @id @default(autoincrement())
+  kodeNasabah String            @unique @map("kode_nasabah")
+  nama        String
+  nik         String?
+  noHp        String?           @map("no_hp")
+  rt          String?
+  rw          String?
+  saldo       Int               @default(0)
+  totalSampah Float             @default(0)
+  createdAt   DateTime          @default(now()) @map("created_at")
+  updatedAt   DateTime          @updatedAt @map("updated_at")
+  penarikan   Penarikan[]
+  transaksi   TransaksiSampah[]
+
+  @@map("nasabahs")
+}
+
+model KategoriSampah {
+  id        Int               @id @default(autoincrement())
+  kode      String            @unique
+  kategori  String
+  nama      String
+  harga     Int
+  satuan    String            @default("kg")
+  deskripsi String?           @db.Text
+  aktif     Boolean           @default(true)
+  createdAt DateTime          @default(now()) @map("created_at")
+  updatedAt DateTime          @updatedAt @map("updated_at")
+  transaksi TransaksiSampah[]
+
+  @@map("kategori_sampahs")
+}
+
+model TransaksiSampah {
+  id          Int            @id @default(autoincrement())
+  kodeTrx     String         @unique @map("kode_transaksi")
+  nasabahId   Int            @map("nasabah_id")
+  kategoriId  Int            @map("kategori_id")
+  berat       Float
+  hargaSatuan Int            @map("harga_satuan")
+  totalRupiah Int            @map("total_rupiah")
+  metode      String         @default("tabungan")
+  tanggal     DateTime       @default(now())
+  createdAt   DateTime       @default(now()) @map("created_at")
+  kategori    KategoriSampah @relation(fields: [kategoriId], references: [id])
+  nasabah     Nasabah        @relation(fields: [nasabahId], references: [id], onDelete: Cascade)
+
+  @@index([nasabahId])
+  @@index([kategoriId])
+  @@index([tanggal])
+  @@map("transaksi_sampahs")
+}
+
+model Penarikan {
+  id            Int      @id @default(autoincrement())
+  kodePenarikan String   @unique @map("kode_penarikan")
+  nasabahId     Int      @map("nasabah_id")
+  nominal       Int
+  catatan       String?
+  tanggal       DateTime @default(now())
+  createdAt     DateTime @default(now()) @map("created_at")
+  nasabah       Nasabah  @relation(fields: [nasabahId], references: [id], onDelete: Cascade)
+
+  @@index([nasabahId])
+  @@map("penarikan_saldos")
+}

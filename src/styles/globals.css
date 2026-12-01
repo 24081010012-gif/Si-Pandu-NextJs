@@ -1,0 +1,116 @@
+/* src/styles/globals.css
+   Style global Si Pandu Next.js Edition
+   Identik dengan c:\Project\css\style.css
+*/
+
+:root {
+  --pkk-primary: #198754;
+  --pkk-primary-dark: #0f5132;
+  --pkk-primary-light: #d1e7dd;
+  --pkk-accent: #20c997;
+  --pkk-bg: #f8faf9;
+  --pkk-card-bg: #ffffff;
+  --pkk-text-dark: #212529;
+  --pkk-text-muted: #6c757d;
+  --pkk-border: #e9ecef;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--pkk-bg);
+  color: var(--pkk-text-dark);
+  min-height: 100vh;
+}
+
+/* Login Page */
+.login-body {
+  background: linear-gradient(135deg, #0f5132 0%, #198754 50%, #20c997 100%);
+}
+
+.login-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 420px;
+  overflow: hidden;
+}
+
+/* Content Area */
+#content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Stat Cards di Dashboard */
+.stat-card {
+  border: 1px solid var(--pkk-border);
+  border-radius: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.stat-icon-badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.stat-icon-green { background: #d1fae5; color: #065f46; }
+.stat-icon-blue  { background: #dbeafe; color: #1e40af; }
+.stat-icon-orange{ background: #fef3c7; color: #92400e; }
+.stat-icon-purple{ background: #ede9fe; color: #5b21b6; }
+
+/* Content Card */
+.content-card {
+  background: white;
+  border: 1px solid var(--pkk-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* Tabel */
+.table thead th {
+  background: #f8f9fa;
+  border-bottom: 2px solid var(--pkk-border);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--pkk-text-muted);
+  white-space: nowrap;
+}
+
+.table tbody td {
+  vertical-align: middle;
+  font-size: 0.9rem;
+}
+
+/* Print Style untuk Struk */
+@media print {
+  #sidebar,
+  header,
+  .modal-footer,
+  .btn,
+  nav {
+    display: none !important;
+  }
+  .modal-content {
+    box-shadow: none !important;
+    border: none !important;
+  }
+  body {
+    background: white;
+  }
+}
