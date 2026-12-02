@@ -117,25 +117,3 @@ npm run dev
 Buka browser: **http://localhost:3000**
 
 ---
-
-## 🔐 Kredensial Login
-- **Username**: `admin`
-- **Password**: `admin123`
-
----
-
-## 🌟 Perbandingan Versi Laravel vs Next.js
-
-| Fitur | Laravel (`c:\Project`) | Next.js (`c:\Project NextJS`) |
-|---|---|---|
-| **Bahasa** | PHP 8 | TypeScript |
-| **Frontend** | Blade + Vanilla JS | React (Server + Client Components) |
-| **Backend** | Laravel Controllers | Next.js API Routes |
-| **ORM** | Eloquent | Prisma |
-| **Auth** | Laravel Auth | NextAuth.js |
-| **Validasi** | Laravel Validator | Zod + React Hook Form |
-| **Database** | MySQL | MySQL (sama) |
-| **Deploy** | Laragon / cPanel | Vercel / Railway |
-| **Hot Reload** | Manual Artisan | Otomatis Next.js |
-| **TypeSafety** | ❌ | ✅ Full TypeScript |
-| **API Ready** | ❌ (SSR only) | ✅ REST API bawaan |
