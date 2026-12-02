@@ -12,8 +12,8 @@ Versi modern dari **Si Pandu** yang dibangun ulang dengan **Next.js 15**, **Type
 | **Framework** | Next.js 15 (App Router) |
 | **Bahasa** | TypeScript |
 | **Database ORM** | Prisma (pengganti Eloquent) |
-| **Database** | MySQL (sama seperti versi Laravel) |
-| **Autentikasi** | NextAuth.js v5 (pengganti Laravel Auth) |
+| **Database** | MySQL |
+| **Autentikasi** | NextAuth.js v5 |
 | **UI / Style** | Bootstrap 5.3 + Custom CSS |
 | **Validasi Form** | React Hook Form + Zod |
 | **Deploy** | Vercel (gratis) |
